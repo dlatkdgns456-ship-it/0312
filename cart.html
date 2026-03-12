@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>장바구니 - BOOK ARCHIVE</title>
+    <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.6/dist/web/static/pretendard.css" />
+    <style>
+        /* 공통 변수 및 헤더/푸터 스타일 (메인과 완벽 동일) */
+        :root {
+            --primary: #14161a;
+            --point: #4b66f1;
+            --red: #e74c3c;
+            --bg: #f5f6f8;
+            --surface: #ffffff;
+            --text-dark: #111111;
+            --text-gray: #767676;
+            --border: #e1e2e4;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] {
+            --primary: #ffffff;
+            --point: #6b82ff;
+            --red: #ff6b6b;
+            --bg: #121212;
+            --surface: #1e1e1e;
+            --text-dark: #f5f5f5;
+            --text-gray: #aaaaaa;
+            --border: #333333;
+            --shadow: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        ul,
+        li {
+            list-style: none;
+        }
+
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--point);
+        }
+
+        /* 장바구니 전용 레이아웃 */
+        .cart-container {
+            max-width: 1000px;
+            margin: 50px auto 100px;
+            background: var(--surface);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .cart-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 15px;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .cart-table th,
+        .cart-table td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-table th {
+            color: var(--text-gray);
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .cart-table td {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .btn-remove {
+            padding: 6px 12px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .btn-remove:hover {
+            background: #c0392b;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 80px 0;
+            color: var(--text-gray);
+            font-size: 18px;
+        }
+
+        .cart-summary {
+            background: var(--bg);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: right;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .cart-summary p {
+            font-size: 16px;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+        }
+
+        .cart-summary h3 {
+            font-size: 32px;
+            color: var(--point);
+            font-weight: 900;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 20px;
+            background: var(--primary);
+            color: var(--bg);
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-checkout:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px var(--shadow);
+        }
+
+        footer {
+            background: #111;
+            color: #888;
+            padding: 50px 0;
+            font-size: 14px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-inner">
+            <a href="book main.html" class="logo">BOOK<span>ARCHIVE</span></a>
+            <div style="font-weight: 700; font-size: 18px; color: var(--point);">🛒 장바구니</div>
+        </div>
+    </header>
+
+    <div class="cart-container">
+        <h2 class="cart-title">내 장바구니</h2>
+
+        <table class="cart-table" id="cartTable">
+            <thead>
+                <tr>
+                    <th>도서명</th>
+                    <th style="width: 150px;">가격</th>
+                    <th style="width: 100px;">관리</th>
+                </tr>
+            </thead>
+            <tbody id="cartBody">
+            </tbody>
+        </table>
+
+        <div class="cart-summary">
+            <p>총 상품 금액</p>
+            <h3 id="totalPrice">0원</h3>
+        </div>
+
+        <button class="btn-checkout" onclick="checkout()">결제하기</button>
+    </div>
+
+    <footer>
+        <p>Copyright ⓒ BOOK ARCHIVE All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 다크모드 유지 (메인페이지에서 설정한 테마 불러오기)
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.setAttribute("data-theme", "dark");
+        }
+
+        let cartItems = JSON.parse(localStorage.getItem("bookCart")) || [];
+
+        function renderCart() {
+            const tbody = document.getElementById("cartBody");
+            const totalEl = document.getElementById("totalPrice");
+
+            if (cartItems.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3"><div class="empty-cart">장바구니가 텅 비어있습니다.<br><br><a href="book main.html" style="color:var(--point); text-decoration:underline;">도서 담으러 가기</a></div></td></tr>`;
+                totalEl.innerText = "0원";
+                return;
+            }
+
+            let html = "";
+            let total = 0;
+
+            cartItems.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <tr>
+                        <td>${item.title}</td>
+                        <td>${item.price.toLocaleString()}원</td>
+                        <td><button class="btn-remove" onclick="removeItem(${index})">삭제</button></td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+            totalEl.innerText = `${total.toLocaleString()}원`;
+        }
+
+        function removeItem(index) {
+            cartItems.splice(index, 1); // 배열에서 해당 항목 삭제
+            localStorage.setItem("bookCart", JSON.stringify(cartItems)); // 스토리지 업데이트
+            renderCart(); // 화면 다시 그리기
+        }
+
+        function checkout() {
+            if (cartItems.length === 0) {
+                alert("결제할 상품이 없습니다.");
+                return;
+            }
+            alert("결제 페이지로 이동합니다. (구현 준비 중)");
+        }
+
+        // 초기 렌더링
+        renderCart();
+    </script>
+</body>
+
+</html>

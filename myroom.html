@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이룸 - BOOK ARCHIVE</title>
+    <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.6/dist/web/static/pretendard.css" />
+    <style>
+        /* 공통 디자인 변수 (메인/장바구니와 동일) */
+        :root {
+            --primary: #14161a;
+            --point: #4b66f1;
+            --red: #e74c3c;
+            --bg: #f5f6f8;
+            --surface: #ffffff;
+            --text-dark: #111111;
+            --text-gray: #767676;
+            --border: #e1e2e4;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] {
+            --primary: #ffffff;
+            --point: #6b82ff;
+            --red: #ff6b6b;
+            --bg: #121212;
+            --surface: #1e1e1e;
+            --text-dark: #f5f5f5;
+            --text-gray: #aaaaaa;
+            --border: #333333;
+            --shadow: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        ul,
+        li {
+            list-style: none;
+        }
+
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--point);
+        }
+
+        /* 마이룸 전용 레이아웃 */
+        .myroom-container {
+            max-width: 1000px;
+            margin: 50px auto 100px;
+            display: flex;
+            gap: 40px;
+        }
+
+        /* 좌측 사이드바 메뉴 */
+        .sidebar {
+            width: 250px;
+            background: var(--surface);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+        }
+
+        .sidebar li {
+            padding: 15px 0;
+            font-size: 16px;
+            color: var(--text-gray);
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .sidebar li:hover,
+        .sidebar li.active {
+            color: var(--point);
+            font-weight: bold;
+        }
+
+        /* 우측 콘텐츠 영역 */
+        .content {
+            flex: 1;
+        }
+
+        /* 프로필 카드 */
+        .profile-card {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            background: var(--point);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            color: #fff;
+        }
+
+        .profile-info h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .profile-info p {
+            color: var(--text-gray);
+            font-size: 16px;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #ffd700;
+            color: #b8860b;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        /* 혜택 요약 박스 */
+        .benefit-box {
+            display: flex;
+            background: var(--surface);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .b-item {
+            flex: 1;
+            padding: 30px;
+            text-align: center;
+            border-right: 1px solid var(--border);
+        }
+
+        .b-item:last-child {
+            border-right: none;
+        }
+
+        .b-item h4 {
+            font-size: 16px;
+            color: var(--text-gray);
+            margin-bottom: 15px;
+        }
+
+        .b-item strong {
+            font-size: 28px;
+            color: var(--point);
+            font-weight: 900;
+        }
+
+        /* 최근 주문 내역 (빈 공간) */
+        .order-history {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .order-history h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+        }
+
+        .empty-history {
+            text-align: center;
+            padding: 60px 0;
+            color: var(--text-gray);
+            font-size: 16px;
+        }
+
+        footer {
+            background: #111;
+            color: #888;
+            padding: 50px 0;
+            font-size: 14px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-inner">
+            <a href="book main.html" class="logo">BOOK<span>ARCHIVE</span></a>
+            <div style="font-weight: 700; font-size: 18px; color: var(--point);">👤 마이룸</div>
+        </div>
+    </header>
+
+    <div class="myroom-container">
+
+        <ul class="sidebar">
+            <h3>나의 쇼핑</h3>
+            <li class="active">주문/배송 조회</li>
+            <li>취소/반품/교환</li>
+            <li>장바구니</li>
+            <li>찜한 도서</li>
+
+            <h3 style="margin-top: 30px;">나의 혜택</h3>
+            <li>포인트 내역</li>
+            <li>할인 쿠폰</li>
+
+            <h3 style="margin-top: 30px;">나의 정보</h3>
+            <li>회원정보 수정</li>
+            <li>1:1 문의내역</li>
+        </ul>
+
+        <div class="content">
+            <div class="profile-card">
+                <div class="profile-img">🧑</div>
+                <div class="profile-info">
+                    <span class="grade-badge">GOLD 회원</span>
+                    <h2>반갑습니다, <strong>코딩왕</strong>님!</h2>
+                    <p>다음 VIP 등급까지 45,000원 남았습니다.</p>
+                </div>
+            </div>
+
+            <div class="benefit-box">
+                <div class="b-item">
+                    <h4>보유 포인트</h4>
+                    <strong>12,500 <span style="font-size: 18px;">P</span></strong>
+                </div>
+                <div class="b-item">
+                    <h4>할인 쿠폰</h4>
+                    <strong>3 <span style="font-size: 18px;">장</span></strong>
+                </div>
+                <div class="b-item">
+                    <h4>장바구니</h4>
+                    <strong id="myCartCount">0 <span style="font-size: 18px;">개</span></strong>
+                </div>
+            </div>
+
+            <div class="order-history">
+                <h3>최근 주문 내역 (최근 1개월)</h3>
+                <div class="empty-history">
+                    최근 주문한 내역이 없습니다.<br><br>
+                    <a href="book main.html"
+                        style="display:inline-block; margin-top:20px; padding:10px 20px; background:var(--primary); color:var(--bg); border-radius:8px; font-weight:bold;">도서
+                        쇼핑하러 가기</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Copyright ⓒ BOOK ARCHIVE All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 1. 다크모드 유지 (메인페이지에서 설정한 테마 불러오기)
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.setAttribute("data-theme", "dark");
+        }
+
+        // 2. 장바구니에 담은 개수 불러와서 띄워주기
+        let cartItems = JSON.parse(localStorage.getItem("bookCart")) || [];
+        document.getElementById("myCartCount").innerText = cartItems.length;
+    </script>
+</body>
+
+</html>

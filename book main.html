@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOOK ARCHIVE - 프리미엄 지식 서재</title>
+    <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.6/dist/web/static/pretendard.css" />
+    <style>
+        /* --- CSS 변수 (다크모드 지원) --- */
+        :root {
+            --primary: #14161a;
+            --point: #4b66f1;
+            --red: #e74c3c;
+            --bg: #f5f6f8;
+            --surface: #ffffff;
+            --text-dark: #111111;
+            --text-gray: #767676;
+            --border: #e1e2e4;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] {
+            --primary: #ffffff;
+            --point: #6b82ff;
+            --red: #ff6b6b;
+            --bg: #121212;
+            --surface: #1e1e1e;
+            --text-dark: #f5f5f5;
+            --text-gray: #aaaaaa;
+            --border: #333333;
+            --shadow: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        ul,
+        li {
+            list-style: none;
+        }
+
+        /* --- Top & Header --- */
+        .top-util {
+            background: var(--surface);
+            font-size: 12px;
+            color: var(--text-gray);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .top-util .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 8px 0;
+            gap: 15px;
+        }
+
+        .top-util a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* 다크모드 토글 버튼 */
+        .theme-toggle {
+            background: var(--border);
+            border: none;
+            padding: 4px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--point);
+        }
+
+        /* 검색창 & 실시간 트렌드 */
+        .search-area {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .search-box {
+            display: flex;
+            width: 450px;
+            border: 3px solid var(--point);
+            border-radius: 30px;
+            overflow: hidden;
+            background: var(--surface);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 15px 25px;
+            font-size: 16px;
+            outline: none;
+            font-weight: 500;
+            background: transparent;
+            color: var(--text-dark);
+        }
+
+        .search-box button {
+            width: 80px;
+            background: var(--point);
+            border: none;
+            cursor: pointer;
+            color: #fff;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .search-box button:hover {
+            background: #374ce0;
+        }
+
+        .trending {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 12px;
+            color: var(--text-gray);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .trending-list {
+            height: 16px;
+            overflow: hidden;
+            font-weight: bold;
+            color: var(--point);
+        }
+
+        .trending-list span {
+            display: block;
+            height: 16px;
+            line-height: 16px;
+            animation: rollUp 9s infinite;
+        }
+
+        @keyframes rollUp {
+
+            0%,
+            25% {
+                transform: translateY(0);
+            }
+
+            33%,
+            58% {
+                transform: translateY(-16px);
+            }
+
+            66%,
+            91% {
+                transform: translateY(-32px);
+            }
+
+            100% {
+                transform: translateY(-48px);
+            }
+        }
+
+        /* 유틸 아이콘 영역 */
+        .util-icons {
+            display: flex;
+            gap: 25px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .util-icons a {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: var(--red);
+            color: #fff;
+            font-size: 11px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gnb {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 40px;
+            height: 55px;
+            align-items: center;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .gnb li {
+            position: relative;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .gnb li:hover {
+            color: var(--point);
+        }
+
+        /* --- Hero Banner (롤링 캐러셀) --- */
+        .hero {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+            margin-bottom: 50px;
+            background: #000;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        .slide h2 {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide p {
+            font-size: 20px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide-1 {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+        }
+
+        .slide-2 {
+            background: linear-gradient(135deg, #4b66f1, #2c3e50);
+        }
+
+        .slide-3 {
+            background: linear-gradient(135deg, #e74c3c, #8e44ad);
+        }
+
+        /* --- Sections & Grid --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+            min-height: 500px;
+        }
+
+        section {
+            margin-bottom: 70px;
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .sec-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .sec-title h3 {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .book-list {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 25px;
+        }
+
+        /* --- Book Card UI --- */
+        .book-item {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .book-cover {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1.45;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 2px 4px 12px var(--shadow);
+            transition: 0.3s;
+            background: #fff;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .book-item:hover .book-cover {
+            transform: translateY(-8px);
+            box-shadow: 5px 15px 30px var(--shadow);
+        }
+
+        .book-item:hover .book-cover img {
+            transform: scale(1.03);
+            filter: brightness(0.9);
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--red);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 4px;
+            z-index: 10;
+        }
+
+        /* 호버 시 나타나는 장바구니 버튼 */
+        .hover-cart {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--point);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 14px;
+            opacity: 0;
+            transition: 0.3s;
+            z-index: 11;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(75, 102, 241, 0.4);
+        }
+
+        .book-item:hover .hover-cart {
+            bottom: 20px;
+            opacity: 1;
+        }
+
+        .hover-cart:hover {
+            background: #374ce0;
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        .book-info {
+            padding-top: 15px;
+        }
+
+        .b-title {
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.4;
+            height: 44px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            margin-bottom: 6px;
+        }
+
+        .b-author {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .price-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .discount {
+            color: var(--point);
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .price {
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--text-dark);
+        }
+
+        /* --- UI 컴포넌트 (토스트, 스크롤탑) --- */
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            right: 30px;
+            background: var(--primary);
+            color: var(--bg);
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 9999;
+        }
+
+        .toast.show {
+            bottom: 30px;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--shadow);
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+            z-index: 999;
+            color: var(--text-dark);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .scroll-top:hover {
+            background: var(--point);
+            color: #fff;
+            border-color: var(--point);
+            transform: translateY(-5px);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #111;
+            color: #888;
+            padding: 50px 0;
+            font-size: 14px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .f-logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="toast" class="toast">장바구니에 담겼습니다!</div>
+
+    <div id="scrollTop" class="scroll-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
+
+    <div class="top-util">
+        <div class="inner">
+            <button class="theme-toggle" onclick="toggleTheme()">🌙 다크모드</button>
+            <a onclick="showToast('로그인 페이지로 이동합니다.')">로그인</a> |
+            <a onclick="showToast('회원가입 페이지로 이동합니다.')">회원가입</a> |
+            <a onclick="showToast('고객센터: 1588-0000')">고객센터</a>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-inner">
+            <a href="book main.html" class="logo">BOOK<span>ARCHIVE</span></a>
+
+            <div class="search-area">
+                <div class="trending">
+                    급상승 🔥
+                    <div class="trending-list">
+                        <span>1. 한강 채식주의자</span>
+                        <span>2. 트렌드 코리아 2026</span>
+                        <span>3. 돈의 속성</span>
+                        <span>1. 한강 채식주의자</span>
+                    </div>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="어떤 책을 찾고 계신가요?" onkeypress="handleEnter(event)">
+                    <button onclick="performSearch()">검색</button>
+                </div>
+            </div>
+
+            <div class="util-icons">
+                <a href="cart.html">
+                    <span style="font-size:24px;">🛒</span>
+                    <span class="cart-badge" id="cartCount">0</span>
+                    장바구니
+                </a>
+                <a href="myroom.html">
+                    <span style="font-size:24px;">👤</span>
+                    마이룸
+                </a>
+            </div>
+        </div>
+        <div style="border-top: 1px solid var(--border);">
+            <ul class="gnb">
+                <li onclick="showToast('전체 메뉴를 엽니다.')"><span style="color:var(--point);">≡</span> 전체 카테고리</li>
+                <li onclick="location.href='book main.html'">베스트셀러</li>
+                <li onclick="location.href='book main.html'">새로 나온 책</li>
+                <li onclick="location.href='book main.html'">국내도서</li>
+                <li onclick="location.href='book main.html'">외국도서</li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="hero" id="hero-banner">
+        <div class="slide slide-1 active">
+            <h2>이달의 작가전 : 거장들의 귀환</h2>
+            <p>전 세계 독자들을 사로잡은 최고의 미스터리 거장을 만나보세요.</p>
+        </div>
+        <div class="slide slide-2">
+            <h2>IT 기술 서적 50% 폭탄 세일</h2>
+            <p>개발자를 위한 단 일주일의 특별한 혜택!</p>
+        </div>
+        <div class="slide slide-3">
+            <h2>MD 강력 추천 에세이</h2>
+            <p>지친 당신의 마음을 위로해 줄 따뜻한 문장들.</p>
+        </div>
+    </div>
+
+    <div class="container" id="main-container">
+        <div id="main-content"></div>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div class="f-logo">BOOK ARCHIVE</div>
+                <p>서울특별시 강남구 테헤란로 123 지식타워 15층<br>대표이사 : 아무개 | 사업자등록번호 : 123-45-67890</p>
+                <p style="margin-top: 15px;">Copyright ⓒ BOOK ARCHIVE All rights reserved.</p>
+            </div>
+            <div style="text-align: right;">
+                <h3 style="color:#fff; margin-bottom: 10px;">고객행복센터 1588-0000</h3>
+                <p>평일 09:00 ~ 18:00 (주말 및 공휴일 휴무)</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. 테마(다크모드) 관리 ---
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute("data-theme");
+            const btn = document.querySelector('.theme-toggle');
+            if (currentTheme === "dark") {
+                body.removeAttribute("data-theme");
+                localStorage.setItem("theme", "light");
+                btn.innerText = "🌙 다크모드";
+            } else {
+                body.setAttribute("data-theme", "dark");
+                localStorage.setItem("theme", "dark");
+                btn.innerText = "☀️ 라이트모드";
+            }
+        }
+        // 로드 시 테마 복구
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.setAttribute("data-theme", "dark");
+            document.querySelector('.theme-toggle').innerText = "☀️ 라이트모드";
+        }
+
+        // --- 2. 토스트 팝업 (알림창 대체) ---
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.innerText = message;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 3000);
+        }
+
+        // --- 3. 로컬스토리지 장바구니 기능 ---
+        let cartItems = JSON.parse(localStorage.getItem("bookCart")) || [];
+        function updateCartCount() {
+            document.getElementById("cartCount").innerText = cartItems.length;
+        }
+        updateCartCount(); // 로딩 시 카운트 업데이트
+
+        function addToCart(event, title, price) {
+            event.stopPropagation(); // 부모(페이지 이동) 클릭 이벤트 방지
+            cartItems.push({ title, price });
+            localStorage.setItem("bookCart", JSON.stringify(cartItems));
+            updateCartCount();
+            showToast(`'${title}' 장바구니에 담겼습니다!`);
+        }
+
+        // --- 4. 자동 롤링 배너 ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        setInterval(() => {
+            if (slides.length === 0) return;
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 3500);
+
+        // --- 5. 스크롤 위치에 따른 플로팅 탑 버튼 ---
+        window.addEventListener('scroll', () => {
+            const topBtn = document.getElementById('scrollTop');
+            if (window.scrollY > 400) topBtn.classList.add('visible');
+            else topBtn.classList.remove('visible');
+        });
+
+        // --- 6. 카카오 API 연동 및 데이터 렌더링 ---
+        const API_KEY = "b04f92cb2aa161c75bb7037e086628a3";
+
+        async function fetchBooks(query, size = 10) {
+            const url = `https://dapi.kakao.com/v3/search/book?target=title&query=${encodeURIComponent(query)}&size=${size}`;
+            const response = await fetch(url, { headers: { Authorization: `KakaoAK ${API_KEY}` } });
+            return response.json();
+        }
+
+        function createBookCard(book, index) {
+            const originPrice = book.price;
+            const salePrice = book.sale_price > 0 ? book.sale_price : originPrice;
+            const discount = originPrice > salePrice ? Math.round(((originPrice - salePrice) / originPrice) * 100) : 0;
+            const badge = index === 0 ? `<div class="badge">BEST</div>` : '';
+            const discountHTML = discount > 0 ? `<span class="discount">${discount}%</span>` : '';
+            const imgUrl = book.thumbnail ? book.thumbnail.replace('s=120x174', 's=300x450') : 'https://via.placeholder.com/300x450?text=No+Image';
+
+            // 작은 따옴표 이스케이프 (에러 방지)
+            const safeTitle = book.title.replace(/'/g, "\\'");
+
+            return `
+                <div class="book-item" onclick="location.href='book sub.html?query=${encodeURIComponent(book.title)}'">
+                    <div class="book-cover">
+                        ${badge}
+                        <img src="${imgUrl}" alt="cover" loading="lazy">
+                        <button class="hover-cart" onclick="addToCart(event, '${safeTitle}', ${salePrice})">
+                            🛒 장바구니 담기
+                        </button>
+                    </div>
+                    <div class="book-info">
+                        <div class="b-title">${book.title}</div>
+                        <div class="b-author">${book.authors.join(', ')}</div>
+                        <div class="price-wrap">
+                            ${discountHTML}
+                            <span class="price">${salePrice.toLocaleString()}원</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function init() {
+            const mainContent = document.getElementById('main-content');
+            mainContent.innerHTML = '';
+            document.getElementById('hero-banner').style.display = 'block';
+
+            const queries = [
+                { title: '히가시노 게이고 기획전', query: '히가시노 게이고' },
+                { title: '무라카미 하루키 베스트', query: '무라카미 하루키' }
+            ];
+
+            for (const item of queries) {
+                const data = await fetchBooks(item.query);
+                const books = (data.documents || []).filter(v => v.thumbnail).slice(0, 5);
+
+                let bookHTML = '';
+                books.forEach((book, idx) => { bookHTML += createBookCard(book, idx); });
+
+                mainContent.innerHTML += `
+                    <section>
+                        <div class="sec-title">
+                            <h3>${item.title}</h3>
+                        </div>
+                        <div class="book-list">${bookHTML}</div>
+                    </section>
+                `;
+            }
+        }
+
+        async function performSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) { showToast('검색어를 입력해주세요.'); return; }
+
+            document.getElementById('hero-banner').style.display = 'none';
+            const mainContent = document.getElementById('main-content');
+            mainContent.innerHTML = `<h2 style="text-align:center; padding: 100px 0;">'${query}' 도서를 찾는 중입니다...</h2>`;
+
+            try {
+                const data = await fetchBooks(query, 10);
+                const books = data.documents || [];
+
+                if (books.length === 0) {
+                    mainContent.innerHTML = `
+                        <section style="text-align:center; padding: 100px 0;">
+                            <h3 style="font-size: 24px; color: var(--text-gray);">앗! '${query}' 검색 결과가 없습니다.</h3>
+                            <button onclick="init()" style="margin-top:20px; padding:10px 20px; background:var(--point); color:#fff; border:none; border-radius:30px; cursor:pointer;">홈으로 돌아가기</button>
+                        </section>
+                    `;
+                    return;
+                }
+
+                let bookHTML = '';
+                books.forEach((book) => { bookHTML += createBookCard(book, -1); });
+
+                mainContent.innerHTML = `
+                    <section>
+                        <div class="sec-title">
+                            <h3>'${query}' 검색 결과 (${books.length}건)</h3>
+                            <a onclick="init()" style="cursor:pointer; color:var(--point);">← 홈으로 돌아가기</a>
+                        </div>
+                        <div class="book-list">${bookHTML}</div>
+                    </section>
+                `;
+            } catch (error) {
+                showToast('검색 중 오류가 발생했습니다.');
+            }
+        }
+
+        function handleEnter(e) { if (e.key === 'Enter') performSearch(); }
+
+        init();
+    </script>
+</body>
+
+</html>
